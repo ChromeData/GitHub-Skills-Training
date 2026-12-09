@@ -2,6 +2,10 @@
 
 **Course:** [skills/introduction-to-github](https://github.com/skills/introduction-to-github)
 
+## In plain English
+
+**Think of it like editing a shared document.** `main` is the master copy everyone relies on. A **branch** is your own photocopy that you can mark up without touching the master. A **pull request** is handing your marked-up copy to the editor and asking, "Can these changes go in?" A **merge** is the editor copying your changes into the master.
+
 ## What I did
 
 1. Created a branch named `my-first-branch`.

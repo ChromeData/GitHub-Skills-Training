@@ -5,6 +5,12 @@
 
 The course teaches calling an AI model from GitHub Actions with `actions/ai-inference`. It is written for v2 of that action, which no longer works, so I moved both workflows to v3 to finish it.
 
+## In plain English
+
+**Think of it like a front-desk receptionist for your help desk.** Every time a new ticket (issue) comes in, the receptionist reads it and replies to the customer: "To help you faster, can you tell me your device, browser and the steps to reproduce?" The technician then gets a complete ticket instead of chasing details. The workflow **gathers** the ticket, the **AI** reads it, and the **action** posts the reply.
+
+**The broken lab, in the same terms:** the course told the receptionist to call an AI phone number that had been disconnected. Every call got back a dial tone ("OK") instead of an answer. The fix was updating to the new number (Copilot) and giving the receptionist a key to use it (the `COPILOT_PAT` secret).
+
 ## Step 1: Ask AI
 
 [`ask-ai.yml`](ask-ai.yml) is a manually triggered workflow. It sends the prompt "Give me a programming joke" to a model and writes the reply to the run summary. The course's original version is [`ask-ai.v2-original.yml`](ask-ai.v2-original.yml).

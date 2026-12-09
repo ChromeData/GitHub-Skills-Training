@@ -5,6 +5,14 @@
 
 GitHub's secret protection finds passwords, keys and tokens committed to a repository. Push protection goes further and blocks them before they land. In this course I turned both on, committed fake credentials, triaged and closed the alerts, and tested the push protection block and bypass.
 
+## In plain English
+
+**Think of it like building security for house keys.** Committing a password to a repo is like taping a spare key to the front door: anyone walking by can use it.
+- **Secret scanning** is the guard who walks the building and reports every taped-up key, including ones left there months ago (old commits).
+- **Push protection** is the metal detector at the entrance. It stops the key from getting taped up in the first place.
+- **Revoking** is changing the locks. Peeling the key off the door isn't enough, because someone may have already copied it.
+- **Closing the alert with a note** is the incident report: "Locks changed on Tuesday, owner confirmed."
+
 ## Key terms
 
 | Term | Meaning |

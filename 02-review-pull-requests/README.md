@@ -4,6 +4,10 @@
 
 The repository held a small browser game. The course opened pull request #2 on the `update-game` branch to change the game-over message.
 
+## In plain English
+
+**Think of it like a teacher grading an essay.** The pull request is the essay handed in. A **review comment** is a note in the margin. A **suggested change** is the teacher writing the corrected sentence right there, so the student can accept it with one click instead of retyping it. **Approve** is the teacher signing off, and **merge** is the essay going into the final binder.
+
 ## What I did
 
 1. Reviewed the PR's changes to `index.html`.

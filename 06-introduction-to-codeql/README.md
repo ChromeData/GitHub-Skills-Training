@@ -5,6 +5,16 @@
 
 CodeQL is GitHub's code scanner. It reads source code without running it and flags security bugs before they ship. In this course I turned it on, planted a SQL injection bug, watched CodeQL catch it, triaged the alert, and fixed it.
 
+## In plain English
+
+**Think of CodeQL as a home inspector.** It walks through your code and reports "this door has no lock" before any burglar shows up. No attack has to happen for the weakness to be found; it's visible just by reading the code.
+
+**The SQL injection bug, as a robot reading a note:** the database is a robot that does exactly what a written note says.
+- **Unsafe (gluing):** you write "Find books named ___" and fill the blank with whatever the customer typed. If they type `Harry'; DELETE EVERYTHING --`, the note now reads "Find books named Harry. DELETE EVERYTHING." The robot can't tell your words from theirs, so it does both.
+- **Safe (parameters):** you write "Find books named [what's in the envelope]" and put the customer's words in a sealed envelope. The robot only ever treats the envelope as a name to search for. Even "DELETE EVERYTHING" is just a strange book title.
+
+**Bottom line:** customer words go in the envelope. Never write them onto the note.
+
 ## Key terms
 
 | Term | Meaning |

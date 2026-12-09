@@ -2,6 +2,10 @@
 
 **Course:** [skills/hello-github-actions](https://github.com/skills/hello-github-actions)
 
+## In plain English
+
+**Think of it like a motion-sensor light.** You set it up once: *when* someone walks in (the **trigger**, here a pull request being opened), *do* this (the **step**, here posting a welcome comment). The **workflow** is the instruction card, the **job** is the electrician who carries it out, and the **runner** is the house where it happens. After that it runs on its own, every time, with nobody pressing a button.
+
 ## What I did
 
 I wrote [`welcome.yml`](welcome.yml), a workflow that posts "Welcome to the repository!" on every new pull request. I built it on a `welcome-workflow` branch, one piece at a time:

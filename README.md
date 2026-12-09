@@ -12,6 +12,9 @@ Every course has **notes** (what I did and learned) and **proof** (commit hashes
 | 4 | AI in Actions | Built an AI workflow that reviews new issues and comments with what is missing; migrated the course off a retired API | [Notes](04-ai-in-actions/) | [Proof](04-ai-in-actions/PROOF.md) |
 | 5 | Introduction to Secret Scanning | Turned on secret scanning and push protection, triaged leaked-credential alerts, closed one as revoked | [Notes](05-introduction-to-secret-scanning/) | [Proof](05-introduction-to-secret-scanning/PROOF.md) |
 | 6 | Introduction to CodeQL | Turned on CodeQL, planted a SQL injection bug, triaged the High alert (CWE-89), and fixed it | [Notes](06-introduction-to-codeql/) | [Proof](06-introduction-to-codeql/PROOF.md) |
+| 7 | Secure Repository Supply Chain | Dependency graph and Dependabot alerts and updates *(in progress)* | [Notes](07-secure-repository-supply-chain/) | — |
+
+Each course's notes open with an **In plain English** section: a real-world analogy (a car recall, a home inspector, a metal detector) before the technical details.
 
 ## Skills covered
 
