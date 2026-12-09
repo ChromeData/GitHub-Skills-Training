@@ -15,7 +15,3 @@ My work from four [GitHub Skills](https://skills.github.com/) courses, completed
 - Pull requests: opening them, code review, suggested changes, approvals
 - GitHub Actions: triggers, jobs, steps, `permissions`, secrets, `GITHUB_TOKEN`, step outputs, job summaries
 - Troubleshooting: reading run logs, testing an endpoint directly, checking an action's release notes, migrating to a new major version
-
-## Highlight: debugging course 4
-
-The course's `Ask AI` workflow failed with `Chat completion response was a string and not valid JSON (Unexpected token 'O', "OK")`. The workflow file matched the instructions, so I tested the API it calls on its own. `https://models.github.ai/inference` returned `200` with the plain text body `OK` instead of a model reply. The [v3 release notes](https://github.com/actions/ai-inference/releases/tag/v3) for `actions/ai-inference` confirm that GitHub Models support was removed and Copilot is now the only provider. I moved the workflow to v3. Details are in [04-ai-in-actions](04-ai-in-actions/).
