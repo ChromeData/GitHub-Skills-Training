@@ -1,13 +1,27 @@
 # 7. Secure Repository Supply Chain
 
 **Course:** [skills/secure-repository-supply-chain](https://github.com/skills/secure-repository-supply-chain)
-**Status:** In progress
+**Status:** Complete · [Proof](PROOF.md)
 
 Most of the code in a modern app isn't written by its team. It comes from free outside libraries. This course covers keeping those libraries safe with the dependency graph and Dependabot.
 
 ## In plain English
 
 **Think of it like a car recall.** The manufacturer publishes a recall list. The dealer checks your car's model and year against that list, then calls you to come in for the fix. **Dependabot is the dealer:** it checks the versions of the libraries you use against the official list of known security holes, warns you when one matches, and hands you the fix.
+
+### The whole course in three switches
+
+| Switch | Plain English | What I did |
+|--------|---------------|------------|
+| **1. Dependabot alerts** | "Tell me when a library I use has a known hole." | Reviewed the alerts, including the critical minimist one |
+| **2. Security updates** | "...and open the fix PR for me right away." | Merged the axios fix PR that Dependabot opened on its own |
+| **3. Version updates** | "Also check on a schedule for newer versions, holes or not." | Wrote `dependabot.yml`: GitHub Actions monthly, .NET weekly |
+
+**In my own words:**
+
+> **Part 1:** Dependabot watches GitHub's Advisory Database. When any library I use has a known security hole, it alerts me and opens a pull request with the fix. Nothing changes until I review and merge it.
+>
+> **Part 2:** Separately, on a schedule I set, it opens pull requests to move my libraries to their latest versions, whether or not there's a hole. That keeps me current, so upgrades stay small and I never face a risky jump like axios 0.21 → 1.22. Security holes don't wait for this schedule; Part 1 handles those right away.
 
 ### What a library is
 
@@ -59,16 +73,34 @@ Most security holes hide in the transitive ones. The **dependency graph** shows 
 | It fixes everything automatically | It opens the fix PR. Someone still reviews and merges it. |
 | A popular library must be safe | `follow-redirects` is downloaded about 400 million times a month, and one unpaid volunteer maintains it. Maintenance is currently paused for lack of funding. |
 
-## What I did so far
+## What I did
 
-| Activity | Action |
-|----------|--------|
-| 1.1 | Checked that **Dependency graph** is on (Settings → Advanced Security) |
-| 1.2 | Added `follow-redirects` 1.14.1 to the `dependencies` map in `code/src/AttendeeSite/package-lock.json`, after the `}` that closes `minimist` and before the two `}` that close `dependencies` and the file |
-| 2.x | Found the **Dependabot alerts** under **More → Security → Dependabot**. The repo has about 30 open alerts across axios, follow-redirects, minimist and json5. |
-| 2.3 | Opening the "Prototype Pollution in minimist" alert and creating a Dependabot security update PR |
+| Step | Action | Result |
+|------|--------|--------|
+| 1 | Checked that **Dependency graph** is on (Settings → Advanced Security). Added `follow-redirects` 1.14.1 to `code/src/AttendeeSite/package-lock.json`, after the `}` that closes `minimist` and before the two `}` that close `dependencies` and the file. | The new library showed up under **Insights → Dependency graph** |
+| 2 | Turned on **Dependabot alerts**. Found them under **More → Security → Dependabot**, opened "Prototype Pollution in minimist" (critical) and clicked **Create Dependabot security update**. | Dependabot opened PR #7 (minimist 1.2.5 → 1.2.8). I merged it, which also fixed the json5 alert. |
+| 3 | Turned on **Dependabot security updates** | Dependabot opened PR #10 on its own: axios 0.21.1 → 1.22.0, plus the two Azure libraries that also use axios, since they have to move together. I merged it, fixing 7 more alerts. Dependabot then closed PRs #8 and #9 by itself because they no longer applied. |
+| 4 | Turned on **version updates** by committing `.github/dependabot.yml`: GitHub Actions monthly, NuGet (.NET) weekly | Dependabot opened routine version PRs #2–#6 and #11–#14 |
 
-*More steps to be added as the course continues.*
+**Totals:** 9 alerts fixed (1 critical, 3 high), 2 security PRs merged, 1 config file committed. Details are in [PROOF.md](PROOF.md).
+
+### Where things live in the UI
+
+- **Alerts:** **More ▾ → Security → Dependabot**. The **Security** menu, not **Settings**: Settings → Secrets → Dependabot is a different page, for credentials Dependabot uses.
+- **Turning features on:** **More ▾ → Settings → Advanced Security**
+- **Dependency list:** **Insights → Dependency graph**
+
+### Editing JSON by hand
+
+To add an item "after the third-to-last `}` and before the last two", count the closing brackets from the bottom of the file:
+
+| From the bottom | Closes |
+|-----------------|--------|
+| last `}` | the whole file |
+| second to last | the `dependencies` map |
+| third to last | the previous library (`minimist`) |
+
+The new library goes **between the third-to-last and second-to-last**, so it sits inside the `dependencies` map. JSON ignores indentation; only the brackets and commas matter.
 
 ## References
 
