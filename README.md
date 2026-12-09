@@ -7,7 +7,7 @@ My work from four [GitHub Skills](https://skills.github.com/) courses, completed
 | 1 | [Introduction to GitHub](01-introduction-to-github/) | Branch, commit, pull request, merge | Complete |
 | 2 | [Review Pull Requests](02-review-pull-requests/) | Reviewed a PR, left a code suggestion, approved and merged | Complete |
 | 3 | [Hello GitHub Actions](03-hello-github-actions/) | Wrote a workflow that posts a welcome comment on new PRs | Complete |
-| 4 | [AI in Actions](04-ai-in-actions/) | Called an AI model from a workflow; found and fixed a retired API the course still depends on | In progress |
+| 4 | [AI in Actions](04-ai-in-actions/) | Built an AI workflow that reviews new issues and comments with what is missing; migrated the course off a retired API | Complete |
 
 ## Skills covered
 
