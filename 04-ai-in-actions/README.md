@@ -31,7 +31,7 @@ I moved the workflow to v3. The updated file is [`ask-ai.yml`](ask-ai.yml).
 - Install the Copilot CLI on the runner (`npm install -g @github/copilot`), which v3 requires
 - Change `actions/ai-inference@v2` to `@v3`
 - Pass a Copilot token as `COPILOT_GITHUB_TOKEN`, stored in a repository secret. The built-in `GITHUB_TOKEN` can't call Copilot.
-- Set `model` explicitly, because the v3 default (`gpt-4.1`) has an [open issue](https://github.com/actions/ai-inference/issues/271) saying Copilot no longer offers it
+- Set `model: ''` so the Copilot CLI picks its default. The v3 default (`gpt-4.1`) is [no longer offered](https://github.com/actions/ai-inference/issues/271), and `claude-sonnet-4.5` failed with "Model is not available" on my plan
 - Swap `models: read` for `contents: read`, since GitHub Models is no longer used
 
 ## What I learned
