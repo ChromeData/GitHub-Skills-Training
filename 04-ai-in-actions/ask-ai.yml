@@ -21,7 +21,7 @@ jobs:
         with:
           prompt: |
             Give me a programming joke.
-          model: claude-sonnet-4.5
+          model: ''
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}
 
